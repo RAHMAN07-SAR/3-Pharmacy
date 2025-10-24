@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments & Divisions | REDES PHARMACY</title>
+    <meta name="description" content="Explore the academic departments at REDES PHARMACY - Pharmaceutics, Pharmaceutical Chemistry, Pharmacognosy, Pharmacology, and Pharmacy Practice.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+        }
+        
+        .header-bg {
+            background-color: #1e3a8a;
+        }
+        
+        .section-bg {
+            background-color: #e0f2fe;
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hover-grow {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-grow:hover {
+            transform: scale(1.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s linear infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(31, 38, 135, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px 0 rgba(31, 38, 135, 0.4);
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .testimonial-card {
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .counter {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .facility-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .facility-icon:hover {
+            transform: rotateY(180deg);
+        }
+        
+        .news-card {
+            overflow: hidden;
+        }
+        
+        .news-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .news-card:hover .news-image {
+            transform: scale(1.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Fix for header overlap */
+        header {
+            z-index: 1000;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        main {
+            margin-top: 80px; /* Adjust based on header height */
+        }
+        
+        @media (max-width: 768px) {
+            main {
+                margin-top: 70px; /* Smaller margin for mobile */
+            }
+        }
+        
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .carousel-slide {
+            display: none;
+            animation: fadeIn 1s;
+        }
+        
+        .carousel-slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .carousel-indicator.active {
+            background-color: #3b82f6;
+        }
+        
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .carousel-control:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .carousel-control.prev {
+            left: 10px;
+        }
+        
+        .carousel-control.next {
+            right: 10px;
+        }
+        
+        /* Department Card Styles */
+        .department-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .department-card:hover .department-icon {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+        }
+        
+        .faculty-highlight {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .faculty-highlight img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header & Navigation -->
+    <header class="header-bg shadow-lg transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-blue-900 font-bold text-xl mr-3 pulse-animation">
+                        <i class="fas fa-mortar-pestle"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">REDES PHARMACY</h1>
+                        <p class="text-xs text-blue-200">HYDERABAD</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-white font-medium">Home</a>
+                    <a href="about.html" class="nav-link text-white font-medium">About</a>
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-white font-medium flex items-center">
+                            Departments <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <a href="department.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Departments</a>
+                            <a href="faculty.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Faculty</a>
+                            <a href="infrastucture.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Infrastructure</a>
+                        </div>
+                    </div>
+                    <a href="courses.html" class="nav-link text-white font-medium">Courses</a>
+                    <a href="research.html" class="nav-link text-white font-medium">Research</a>
+                    <a href="addmission.html" class="nav-link text-white font-medium">Admissions</a>
+                    <a href="news.html" class="nav-link text-white font-medium">News</a>
+                    <a href="contact.html" class="nav-link text-white font-medium">Contact</a>
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-blue-200 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-blue-700">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-white hover:text-blue-200 font-medium">Home</a>
+                    <a href="about.html" class="text-white hover:text-blue-200 font-medium">About</a>
+                    <a href="courses.html" class="text-white hover:text-blue-200 font-medium">Courses</a>
+                    <a href="research.html" class="text-white hover:text-blue-200 font-medium">Research</a>
+                    <a href="addmission.html" class="text-white hover:text-blue-200 font-medium">Admissions</a>
+                    <a href="department.html" class="text-white hover:text-blue-200 font-medium">Departments</a>
+                    <a href="faculty.html" class="text-white hover:text-blue-200 font-medium">Faculty</a>
+                    <a href="infrastucture.html" class="text-white hover:text-blue-200 font-medium">Infrastructure</a>
+                    <a href="news.html" class="text-white hover:text-blue-200 font-medium">News</a>
+                    <a href="contact.html" class="text-white hover:text-blue-200 font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="relative py-20 md:py-28 overflow-hidden section-bg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center animate-on-scroll">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Departments & <span class="gradient-text">Divisions</span></h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Explore our specialized academic departments dedicated to advancing pharmaceutical sciences through cutting-edge research, innovative teaching, and collaborative learning.</p>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+                <a href="#departments" class="text-blue-700 text-2xl">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Department Grid -->
+        <section id="departments" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our <span class="gradient-text">Academic Departments</span></h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">Each department at REDES PHARMACY is equipped with state-of-the-art facilities and led by distinguished faculty members.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Pharmaceutics -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl overflow-hidden card-hover animate-on-scroll">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1585435557343-3b1b5fa8c7b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Pharmaceutics Lab" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="department-icon">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Pharmaceutics</h3>
+                            <p class="text-gray-600 mb-6">Focuses on the design and development of drug delivery systems, formulation development, and pharmaceutical technology to optimize therapeutic outcomes.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Faculty Highlights</h4>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Sharma">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Rajesh Sharma</p>
+                                        <p class="text-sm text-gray-600">Expert in Nanotechnology-based Drug Delivery</p>
+                                    </div>
+                                </div>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Patel">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Meera Patel</p>
+                                        <p class="text-sm text-gray-600">Specialist in Controlled Release Systems</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="pharmaceutics.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                Explore Department <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pharmaceutical Chemistry -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl overflow-hidden card-hover animate-on-scroll" style="transition-delay: 0.1s">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Pharmaceutical Chemistry Lab" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="department-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Pharmaceutical Chemistry</h3>
+                            <p class="text-gray-600 mb-6">Dedicated to the design, synthesis, and analysis of drug molecules, focusing on structure-activity relationships and drug discovery processes.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Faculty Highlights</h4>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Dr. Kumar">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Anil Kumar</p>
+                                        <p class="text-sm text-gray-600">Expert in Medicinal Chemistry & Drug Design</p>
+                                    </div>
+                                </div>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Reddy">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Priya Reddy</p>
+                                        <p class="text-sm text-gray-600">Specialist in Analytical Method Development</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="pharmaceutical-chemistry.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                Explore Department <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pharmacognosy -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl overflow-hidden card-hover animate-on-scroll" style="transition-delay: 0.2s">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Pharmacognosy Lab" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="department-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Pharmacognosy</h3>
+                            <p class="text-gray-600 mb-6">Explores natural products derived from plants, animals, and microorganisms for drug discovery and development of herbal medicines.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Faculty Highlights</h4>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Gupta">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Sunita Gupta</p>
+                                        <p class="text-sm text-gray-600">Expert in Phytochemistry & Natural Products</p>
+                                    </div>
+                                </div>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1585435557343-3b1b5fa8c7b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Singh">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Vikram Singh</p>
+                                        <p class="text-sm text-gray-600">Specialist in Ethnopharmacology</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="pharmacognosy.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                Explore Department <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pharmacology -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl overflow-hidden card-hover animate-on-scroll">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Pharmacology Lab" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="department-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Pharmacology</h3>
+                            <p class="text-gray-600 mb-6">Studies the effects of drugs on biological systems, mechanisms of drug action, and the therapeutic and toxic effects of pharmaceuticals.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Faculty Highlights</h4>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Joshi">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Amit Joshi</p>
+                                        <p class="text-sm text-gray-600">Expert in Neuropharmacology</p>
+                                    </div>
+                                </div>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1585435557343-3b1b5fa8c7b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Iyer">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Lakshmi Iyer</p>
+                                        <p class="text-sm text-gray-600">Specialist in Cardiovascular Pharmacology</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="pharmacology.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                Explore Department <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pharmacy Practice -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl overflow-hidden card-hover animate-on-scroll" style="transition-delay: 0.1s">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1631815589965-4cb5f3606c5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Pharmacy Practice" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="department-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Pharmacy Practice</h3>
+                            <p class="text-gray-600 mb-6">Focuses on clinical pharmacy, patient care, medication therapy management, and the application of pharmaceutical knowledge in healthcare settings.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Faculty Highlights</h4>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Dr. Nair">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Rohan Nair</p>
+                                        <p class="text-sm text-gray-600">Expert in Clinical Pharmacy & Therapeutics</p>
+                                    </div>
+                                </div>
+                                <div class="faculty-highlight">
+                                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Khan">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. Fatima Khan</p>
+                                        <p class="text-sm text-gray-600">Specialist in Hospital Pharmacy Management</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="pharmacy-practice.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                Explore Department <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Department Highlights Carousel -->
+        <section class="py-20 section-bg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Department <span class="gradient-text">Highlights</span></h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">Explore the cutting-edge laboratories, innovative projects, and academic seminars across our departments.</p>
+                </div>
+                
+                <div class="carousel-container rounded-2xl overflow-hidden shadow-xl animate-on-scroll">
+                    <!-- Slide 1 - Labs -->
+                    <div class="carousel-slide active">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                            <div class="h-80 lg:h-96 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Advanced Laboratory" class="w-full h-full object-cover">
+                            </div>
+                            <div class="bg-white p-8 flex flex-col justify-center">
+                                <span class="text-blue-600 text-sm font-medium bg-blue-50 px-3 py-1 rounded-full w-fit mb-4">Laboratories</span>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">State-of-the-Art Research Facilities</h3>
+                                <p class="text-gray-600 mb-6">Our departments are equipped with advanced laboratories featuring HPLC, GC-MS, FTIR, and other sophisticated instruments for pharmaceutical research and analysis.</p>
+                                <ul class="text-gray-600 mb-6 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Advanced instrumentation for drug analysis</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Cell culture and molecular biology labs</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Pilot plant for formulation development</span>
+                                    </li>
+                                </ul>
+                                <a href="infrastructure.html" class="text-blue-600 font-medium flex items-center group w-fit">
+                                    Explore Our Labs <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 - Projects -->
+                    <div class="carousel-slide">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                            <div class="h-80 lg:h-96 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Research Projects" class="w-full h-full object-cover">
+                            </div>
+                            <div class="bg-white p-8 flex flex-col justify-center">
+                                <span class="text-blue-600 text-sm font-medium bg-blue-50 px-3 py-1 rounded-full w-fit mb-4">Research Projects</span>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Innovative Research Initiatives</h3>
+                                <p class="text-gray-600 mb-6">Our departments are engaged in cutting-edge research projects funded by national and international agencies, focusing on drug discovery, development, and delivery.</p>
+                                <ul class="text-gray-600 mb-6 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Novel drug delivery systems for cancer therapy</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Natural product-based drug discovery</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Pharmacogenomics and personalized medicine</span>
+                                    </li>
+                                </ul>
+                                <a href="research.html" class="text-blue-600 font-medium flex items-center group w-fit">
+                                    View Research Projects <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 - Seminars -->
+                    <div class="carousel-slide">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                            <div class="h-80 lg:h-96 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Academic Seminars" class="w-full h-full object-cover">
+                            </div>
+                            <div class="bg-white p-8 flex flex-col justify-center">
+                                <span class="text-blue-600 text-sm font-medium bg-blue-50 px-3 py-1 rounded-full w-fit mb-4">Seminars & Workshops</span>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Academic Enrichment Programs</h3>
+                                <p class="text-gray-600 mb-6">Regular seminars, workshops, and guest lectures by eminent scientists and industry experts keep our students and faculty updated with the latest advancements in pharmaceutical sciences.</p>
+                                <ul class="text-gray-600 mb-6 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Monthly research seminars by faculty and students</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Industry-academia interaction programs</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>International conference participation</span>
+                                    </li>
+                                </ul>
+                                <a href="events.html" class="text-blue-600 font-medium flex items-center group w-fit">
+                                    View Upcoming Events <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Controls -->
+                    <button class="carousel-control prev">
+                        <i class="fas fa-chevron-left text-blue-700"></i>
+                    </button>
+                    <button class="carousel-control next">
+                        <i class="fas fa-chevron-right text-blue-700"></i>
+                    </button>
+                </div>
+                
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators mt-6">
+                    <div class="carousel-indicator active" data-slide="0"></div>
+                    <div class="carousel-indicator" data-slide="1"></div>
+                    <div class="carousel-indicator" data-slide="2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 animate-on-scroll">Explore Department Research</h2>
+                <p class="text-xl mb-10 max-w-3xl mx-auto animate-on-scroll">Discover the innovative research projects and scientific contributions from our academic departments.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-on-scroll">
+                    <button class="bg-white text-blue-700 font-semibold py-4 px-8 rounded-lg transition-all duration-300 hover:bg-blue-50 hover:shadow-lg">View Department Research</button>
+                    <button class="bg-transparent border-2 border-white text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 hover:bg-white hover:text-blue-700">Contact Department Heads</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">REDES PHARMACY</h3>
+                    <p class="text-gray-400 mb-4">Shaping the future of pharmacy education through innovation and excellence since 1998.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-blue-600 hover:text-white transition-all duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-blue-400 hover:text-white transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-blue-700 hover:text-white transition-all duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-pink-600 hover:text-white transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors duration-300">About Us</a></li>
+                        <li><a href="courses.html" class="text-gray-400 hover:text-white transition-colors duration-300">Courses</a></li>
+                        <li><a href="departments.html" class="text-gray-400 hover:text-white transition-colors duration-300 font-bold">Departments</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Academic Departments</h3>
+                    <ul class="space-y-2">
+                        <li><a href="pharmaceutics.html" class="text-gray-400 hover:text-white transition-colors duration-300">Pharmaceutics</a></li>
+                        <li><a href="pharmaceutical-chemistry.html" class="text-gray-400 hover:text-white transition-colors duration-300">Pharmaceutical Chemistry</a></li>
+                        <li><a href="pharmacognosy.html" class="text-gray-400 hover:text-white transition-colors duration-300">Pharmacognosy</a></li>
+                        <li><a href="pharmacology.html" class="text-gray-400 hover:text-white transition-colors duration-300">Pharmacology</a></li>
+                        <li><a href="pharmacy-practice.html" class="text-gray-400 hover:text-white transition-colors duration-300">Pharmacy Practice</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+                            <span>Pharmacy College Road, Hitech City, Hyderabad, Telangana 500001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-400"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                            <span>info@redespharmacy.edu.in</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-400"></i>
+                            <span>Mon - Fri: 9:00 AM - 5:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 REDES PHARMACY. All rights reserved. | Designed with <i class="fas fa-heart text-red-500"></i> for the future of pharmacy education</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Scroll animations
+        function checkScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // Initial check
+        checkScroll();
+        
+        // Check on scroll
+        window.addEventListener('scroll', checkScroll);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    window.scrollTo({
+                        top: targetElement.offsetTop - headerHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove active class from all indicators
+            indicators.forEach(indicator => {
+                indicator.classList.remove('active');
+            });
+            
+            // Show the selected slide
+            slides[index].classList.add('active');
+            
+            // Activate the corresponding indicator
+            indicators[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+        
+        // Next slide
+        document.querySelector('.carousel-control.next').addEventListener('click', () => {
+            let nextSlide = currentSlide + 1;
+            if (nextSlide >= totalSlides) nextSlide = 0;
+            showSlide(nextSlide);
+        });
+        
+        // Previous slide
+        document.querySelector('.carousel-control.prev').addEventListener('click', () => {
+            let prevSlide = currentSlide - 1;
+            if (prevSlide < 0) prevSlide = totalSlides - 1;
+            showSlide(prevSlide);
+        });
+        
+        // Indicator click events
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            let nextSlide = currentSlide + 1;
+            if (nextSlide >= totalSlides) nextSlide = 0;
+            showSlide(nextSlide);
+        }, 5000);
+    </script>
+</body>
+</html>

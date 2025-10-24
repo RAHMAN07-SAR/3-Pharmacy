@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure & Facilities | REDES PHARMACY</title>
+    <meta name="description" content="Explore the world-class infrastructure and facilities at REDES PHARMACY - advanced laboratories, comprehensive library, modern hostels, and more.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+        }
+        
+        .header-bg {
+            background-color: #1e3a8a;
+        }
+        
+        .section-bg {
+            background-color: #e0f2fe;
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hover-grow {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-grow:hover {
+            transform: scale(1.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s linear infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(31, 38, 135, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px 0 rgba(31, 38, 135, 0.4);
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .testimonial-card {
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .counter {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .facility-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .facility-icon:hover {
+            transform: rotateY(180deg);
+        }
+        
+        .news-card {
+            overflow: hidden;
+        }
+        
+        .news-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .news-card:hover .news-image {
+            transform: scale(1.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Fix for header overlap */
+        header {
+            z-index: 1000;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        main {
+            margin-top: 80px; /* Adjust based on header height */
+        }
+        
+        @media (max-width: 768px) {
+            main {
+                margin-top: 70px; /* Smaller margin for mobile */
+            }
+        }
+        
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .carousel-slide {
+            display: none;
+            animation: fadeIn 1s;
+        }
+        
+        .carousel-slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .carousel-indicator.active {
+            background-color: #3b82f6;
+        }
+        
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .carousel-control:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .carousel-control.prev {
+            left: 10px;
+        }
+        
+        .carousel-control.next {
+            right: 10px;
+        }
+        
+        /* Facility Highlight Styles */
+        .facility-highlight-card {
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .facility-highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+        
+        .facility-highlight-card:hover::before {
+            opacity: 1;
+        }
+        
+        .facility-highlight-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+            z-index: 2;
+        }
+        
+        .facility-highlight-card:hover .facility-highlight-content {
+            transform: translateY(0);
+        }
+        
+        /* Video Container Styles */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Facility Stats */
+        .facility-stats-card {
+            transition: all 0.3s ease;
+        }
+        
+        .facility-stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Infrastructure Grid Styles */
+        .infrastructure-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .infrastructure-card:hover .infrastructure-icon {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header & Navigation -->
+    <header class="header-bg shadow-lg transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-blue-900 font-bold text-xl mr-3 pulse-animation">
+                        <i class="fas fa-mortar-pestle"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">REDES PHARMACY</h1>
+                        <p class="text-xs text-blue-200">HYDERABAD</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-white font-medium">Home</a>
+                    <a href="about.html" class="nav-link text-white font-medium">About</a>
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-white font-medium flex items-center">
+                            Departments <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <a href="department.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Departments</a>
+                            <a href="faculty.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Faculty</a>
+                            <a href="infrastucture.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Infrastructure</a>
+                        </div>
+                    </div>
+                    <a href="courses.html" class="nav-link text-white font-medium">Courses</a>
+                    <a href="research.html" class="nav-link text-white font-medium">Research</a>
+                    <a href="addmission.html" class="nav-link text-white font-medium">Admissions</a>
+                    <a href="news.html" class="nav-link text-white font-medium">News</a>
+                    <a href="contact.html" class="nav-link text-white font-medium">Contact</a>
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-blue-200 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-blue-700">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-white hover:text-blue-200 font-medium">Home</a>
+                    <a href="about.html" class="text-white hover:text-blue-200 font-medium">About</a>
+                    <a href="courses.html" class="text-white hover:text-blue-200 font-medium">Courses</a>
+                    <a href="research.html" class="text-white hover:text-blue-200 font-medium">Research</a>
+                    <a href="addmission.html" class="text-white hover:text-blue-200 font-medium">Admissions</a>
+                    <a href="department.html" class="text-white hover:text-blue-200 font-medium">Departments</a>
+                    <a href="faculty.html" class="text-white hover:text-blue-200 font-medium">Faculty</a>
+                    <a href="infrastucture.html" class="text-white hover:text-blue-200 font-medium">Infrastructure</a>
+                    <a href="news.html" class="text-white hover:text-blue-200 font-medium">News</a>
+                    <a href="contact.html" class="text-white hover:text-blue-200 font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="relative py-20 md:py-28 overflow-hidden section-bg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center animate-on-scroll">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">World-Class <span class="gradient-text">Infrastructure</span></h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">State-of-the-art facilities designed to foster academic excellence, research innovation, and holistic student development in pharmaceutical sciences.</p>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+                <a href="#facilities" class="text-blue-700 text-2xl">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Infrastructure Statistics -->
+        <section class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center animate-on-scroll">
+                        <div class="stat-number mb-2" data-count="20">0</div>
+                        <p class="text-gray-600 font-medium">Acres Campus</p>
+                    </div>
+                    <div class="text-center animate-on-scroll" style="transition-delay: 0.1s">
+                        <div class="stat-number mb-2" data-count="15">0</div>
+                        <p class="text-gray-600 font-medium">Advanced Labs</p>
+                    </div>
+                    <div class="text-center animate-on-scroll" style="transition-delay: 0.2s">
+                        <div class="stat-number mb-2" data-count="50000">0</div>
+                        <p class="text-gray-600 font-medium">Library Books</p>
+                    </div>
+                    <div class="text-center animate-on-scroll" style="transition-delay: 0.3s">
+                        <div class="stat-number mb-2" data-count="1200">0</div>
+                        <p class="text-gray-600 font-medium">Hostel Capacity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities Grid -->
+        <section id="facilities" class="py-20 bg-gray-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our <span class="gradient-text">Facilities</span></h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">Comprehensive infrastructure designed to support academic, research, and extracurricular activities.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Library -->
+                    <div class="bg-white rounded-2xl overflow-hidden infrastructure-card card-hover animate-on-scroll">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2028&q=80" alt="Library" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="infrastructure-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Central Library</h3>
+                            <p class="text-gray-600 mb-4">Our state-of-the-art library houses over 50,000 books, journals, and digital resources with dedicated study spaces and online access to global pharmaceutical databases.</p>
+                            <ul class="text-gray-600 mb-6 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>50,000+ books and reference materials</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Online access to 100+ international journals</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Digital library with e-books and databases</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>24/7 reading room and study spaces</span>
+                                </li>
+                            </ul>
+                            <a href="library.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                Explore Library <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Laboratories -->
+                    <div class="bg-white rounded-2xl overflow-hidden infrastructure-card card-hover animate-on-scroll" style="transition-delay: 0.1s">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Laboratories" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="infrastructure-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Advanced Laboratories</h3>
+                            <p class="text-gray-600 mb-4">State-of-the-art laboratories equipped with modern instruments for pharmaceutical analysis, formulation development, and pharmacological testing.</p>
+                            <ul class="text-gray-600 mb-6 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>HPLC, GC-MS, FTIR spectroscopy</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Pilot plant for formulation development</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Cell culture and molecular biology labs</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Animal house for pharmacological studies</span>
+                                </li>
+                            </ul>
+                            <a href="laboratories.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                View Labs <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Hostels -->
+                    <div class="bg-white rounded-2xl overflow-hidden infrastructure-card card-hover animate-on-scroll" style="transition-delay: 0.2s">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Hostels" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="infrastructure-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Student Hostels</h3>
+                            <p class="text-gray-600 mb-4">Comfortable and secure hostel accommodation with modern amenities, recreational facilities, and 24/7 security for both male and female students.</p>
+                            <ul class="text-gray-600 mb-6 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Separate hostels for boys and girls</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Wi-Fi, laundry, and recreational facilities</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>24/7 security and medical facilities</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Nutritious mess facilities with varied menus</span>
+                                </li>
+                            </ul>
+                            <a href="hostels.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                See Accommodation <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Sports -->
+                    <div class="bg-white rounded-2xl overflow-hidden infrastructure-card card-hover animate-on-scroll">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2104&q=80" alt="Sports Facilities" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="infrastructure-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Sports Facilities</h3>
+                            <p class="text-gray-600 mb-4">Comprehensive sports infrastructure to promote physical fitness and extracurricular engagement among students.</p>
+                            <ul class="text-gray-600 mb-6 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Indoor and outdoor sports complexes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Basketball, volleyball, and badminton courts</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Fitness center with modern equipment</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Annual sports tournaments and events</span>
+                                </li>
+                            </ul>
+                            <a href="sports.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                View Sports Facilities <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Auditorium -->
+                    <div class="bg-white rounded-2xl overflow-hidden infrastructure-card card-hover animate-on-scroll" style="transition-delay: 0.1s">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Auditorium" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="infrastructure-icon">
+                                <i class="fas fa-theater-masks"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Auditorium</h3>
+                            <p class="text-gray-600 mb-4">A modern, fully-equipped auditorium for academic conferences, seminars, cultural events, and student activities.</p>
+                            <ul class="text-gray-600 mb-6 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>800-seat capacity with comfortable seating</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Advanced audio-visual systems</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Stage with professional lighting</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Green rooms and backstage facilities</span>
+                                </li>
+                            </ul>
+                            <a href="auditorium.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                Explore Auditorium <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Transport -->
+                    <div class="bg-white rounded-2xl overflow-hidden infrastructure-card card-hover animate-on-scroll" style="transition-delay: 0.2s">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Transport" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="p-6">
+                            <div class="infrastructure-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">Transport Facilities</h3>
+                            <p class="text-gray-600 mb-4">Comprehensive transport services ensuring safe and convenient commuting for students and staff across the city.</p>
+                            <ul class="text-gray-600 mb-6 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Fleet of college buses covering all major routes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>GPS-enabled vehicles with live tracking</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Female attendants in all buses</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Regular maintenance and safety checks</span>
+                                </li>
+                            </ul>
+                            <a href="transport.html" class="text-blue-600 font-medium flex items-center justify-center group">
+                                View Transport <i class="fas fa-arrow-right ml-2 group-hover:ml-4 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Carousel -->
+        <section class="py-20 section-bg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Campus <span class="gradient-text">Gallery</span></h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">Take a visual journey through our state-of-the-art campus and facilities.</p>
+                </div>
+                
+                <div class="carousel-container rounded-2xl overflow-hidden shadow-xl animate-on-scroll">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active">
+                        <div class="h-96 md:h-[500px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2126&q=80" alt="Campus Overview" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 text-white">
+                            <h3 class="text-xl font-bold">Main Campus Building</h3>
+                            <p class="text-blue-100">Modern architecture with state-of-the-art facilities</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <div class="h-96 md:h-[500px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Laboratory" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 text-white">
+                            <h3 class="text-xl font-bold">Advanced Research Laboratory</h3>
+                            <p class="text-blue-100">Equipped with modern instruments for pharmaceutical research</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <div class="h-96 md:h-[500px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2028&q=80" alt="Library" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 text-white">
+                            <h3 class="text-xl font-bold">Central Library</h3>
+                            <p class="text-blue-100">Extensive collection of books, journals, and digital resources</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <div class="h-96 md:h-[500px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Auditorium" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 text-white">
+                            <h3 class="text-xl font-bold">Main Auditorium</h3>
+                            <p class="text-blue-100">Venue for academic conferences, seminars, and cultural events</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5 -->
+                    <div class="carousel-slide">
+                        <div class="h-96 md:h-[500px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" alt="Sports Complex" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 text-white">
+                            <h3 class="text-xl font-bold">Sports Complex</h3>
+                            <p class="text-blue-100">Indoor and outdoor facilities for various sports activities</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Controls -->
+                    <button class="carousel-control prev">
+                        <i class="fas fa-chevron-left text-blue-700"></i>
+                    </button>
+                    <button class="carousel-control next">
+                        <i class="fas fa-chevron-right text-blue-700"></i>
+                    </button>
+                </div>
+                
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators mt-6">
+                    <div class="carousel-indicator active" data-slide="0"></div>
+                    <div class="carousel-indicator" data-slide="1"></div>
+                    <div class="carousel-indicator" data-slide="2"></div>
+                    <div class="carousel-indicator" data-slide="3"></div>
+                    <div class="carousel-indicator" data-slide="4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Virtual Tour -->
+        <section class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-on-scroll">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Experience Our Campus with <span class="gradient-text">Virtual Tour</span></h2>
+                        <p class="text-gray-600 mb-6">Take an immersive virtual tour of our campus and explore our world-class facilities from the comfort of your home.</p>
+                        <p class="text-gray-600 mb-8">Our 360° virtual tour allows you to navigate through classrooms, laboratories, library, hostels, and other facilities, giving you a comprehensive understanding of our infrastructure.</p>
+                        <ul class="text-gray-600 mb-8 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Interactive 360° campus views</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Detailed facility information</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Virtual walkthrough of key areas</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Compatible with all devices</span>
+                            </li>
+                        </ul>
+                        <a href="virtual-tour.html" class="btn-primary text-white font-semibold py-3 px-8 rounded-lg inline-flex items-center">
+                            Launch Virtual Tour <i class="fas fa-external-link-alt ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="animate-on-scroll" style="transition-delay: 0.2s">
+                        <div class="video-container">
+                            <!-- Embedded Virtual Tour Video -->
+                            <iframe src="https://www.youtube.com/embed/9xwazD5SyVg" title="REDES PHARMACY Virtual Tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facility Highlights -->
+        <section class="py-20 section-bg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Facility <span class="gradient-text">Highlights</span></h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">Discover the unique features of our infrastructure that set us apart.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Highlight 1 -->
+                    <div class="facility-highlight-card bg-white rounded-2xl overflow-hidden card-hover animate-on-scroll">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1585435557343-3b1b5fa8c7b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Smart Classrooms" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="facility-highlight-content">
+                            <h3 class="text-xl font-bold mb-2">Smart Classrooms</h3>
+                            <p class="text-sm">Technology-enabled learning spaces with interactive whiteboards, audio-visual systems, and high-speed internet connectivity.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlight 2 -->
+                    <div class="facility-highlight-card bg-white rounded-2xl overflow-hidden card-hover animate-on-scroll" style="transition-delay: 0.1s">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Research Center" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="facility-highlight-content">
+                            <h3 class="text-xl font-bold mb-2">Center for Pharmaceutical Research</h3>
+                            <p class="text-sm">Dedicated research facility with advanced instrumentation for drug discovery, development, and analysis.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlight 3 -->
+                    <div class="facility-highlight-card bg-white rounded-2xl overflow-hidden card-hover animate-on-scroll" style="transition-delay: 0.2s">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" alt="Sports Complex" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="facility-highlight-content">
+                            <h3 class="text-xl font-bold mb-2">Multi-Sport Complex</h3>
+                            <p class="text-sm">Comprehensive sports facilities including indoor stadium, swimming pool, and outdoor fields for various athletic activities.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlight 4 -->
+                    <div class="facility-highlight-card bg-white rounded-2xl overflow-hidden card-hover animate-on-scroll">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Student Center" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="facility-highlight-content">
+                            <h3 class="text-xl font-bold mb-2">Student Activity Center</h3>
+                            <p class="text-sm">Hub for extracurricular activities with spaces for clubs, cultural events, and student gatherings.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlight 5 -->
+                    <div class="facility-highlight-card bg-white rounded-2xl overflow-hidden card-hover animate-on-scroll" style="transition-delay: 0.1s">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Conference Facilities" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="facility-highlight-content">
+                            <h3 class="text-xl font-bold mb-2">Conference & Seminar Halls</h3>
+                            <p class="text-sm">Multiple well-equipped spaces for academic conferences, workshops, and professional development programs.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlight 6 -->
+                    <div class="facility-highlight-card bg-white rounded-2xl overflow-hidden card-hover animate-on-scroll" style="transition-delay: 0.2s">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" alt="Green Campus" class="w-full h-full object-cover news-image">
+                        </div>
+                        <div class="facility-highlight-content">
+                            <h3 class="text-xl font-bold mb-2">Eco-Friendly Campus</h3>
+                            <p class="text-sm">Sustainable campus design with rainwater harvesting, solar power, and extensive green spaces for an environmentally conscious learning environment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 animate-on-scroll">Experience Our World-Class Infrastructure</h2>
+                <p class="text-xl mb-10 max-w-3xl mx-auto animate-on-scroll">Schedule a campus visit to see our facilities firsthand and discover how our infrastructure supports academic excellence.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-on-scroll">
+                    <button class="bg-white text-blue-700 font-semibold py-4 px-8 rounded-lg transition-all duration-300 hover:bg-blue-50 hover:shadow-lg">Schedule Campus Tour</button>
+                    <button class="bg-transparent border-2 border-white text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 hover:bg-white hover:text-blue-700">Download Brochure</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">REDES PHARMACY</h3>
+                    <p class="text-gray-400 mb-4">Shaping the future of pharmacy education through innovation and excellence since 1998.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-blue-600 hover:text-white transition-all duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-blue-400 hover:text-white transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-blue-700 hover:text-white transition-all duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-pink-600 hover:text-white transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors duration-300">About Us</a></li>
+                        <li><a href="courses.html" class="text-gray-400 hover:text-white transition-colors duration-300">Courses</a></li>
+                        <li><a href="infrastructure.html" class="text-gray-400 hover:text-white transition-colors duration-300 font-bold">Infrastructure</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Campus Facilities</h3>
+                    <ul class="space-y-2">
+                        <li><a href="library.html" class="text-gray-400 hover:text-white transition-colors duration-300">Library</a></li>
+                        <li><a href="laboratories.html" class="text-gray-400 hover:text-white transition-colors duration-300">Laboratories</a></li>
+                        <li><a href="hostels.html" class="text-gray-400 hover:text-white transition-colors duration-300">Hostels</a></li>
+                        <li><a href="sports.html" class="text-gray-400 hover:text-white transition-colors duration-300">Sports Facilities</a></li>
+                        <li><a href="auditorium.html" class="text-gray-400 hover:text-white transition-colors duration-300">Auditorium</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+                            <span>Pharmacy College Road, Hitech City, Hyderabad, Telangana 500001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-400"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                            <span>info@redespharmacy.edu.in</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-400"></i>
+                            <span>Mon - Fri: 9:00 AM - 5:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 REDES PHARMACY. All rights reserved. | Designed with <i class="fas fa-heart text-red-500"></i> for the future of pharmacy education</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Scroll animations
+        function checkScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // Initial check
+        checkScroll();
+        
+        // Check on scroll
+        window.addEventListener('scroll', checkScroll);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    window.scrollTo({
+                        top: targetElement.offsetTop - headerHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Fixed counter animation for statistics
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                let count = 0;
+                const increment = target / 100;
+                
+                function updateCounter() {
+                    if (count < target) {
+                        count += increment;
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                }
+                
+                updateCounter();
+            });
+        }
+        
+        // Start counter animation when statistics section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        const statsSection = document.querySelector('.bg-white');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+        
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove active class from all indicators
+            indicators.forEach(indicator => {
+                indicator.classList.remove('active');
+            });
+            
+            // Show the selected slide
+            slides[index].classList.add('active');
+            
+            // Activate the corresponding indicator
+            indicators[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+        
+        // Next slide
+        document.querySelector('.carousel-control.next').addEventListener('click', () => {
+            let nextSlide = currentSlide + 1;
+            if (nextSlide >= totalSlides) nextSlide = 0;
+            showSlide(nextSlide);
+        });
+        
+        // Previous slide
+        document.querySelector('.carousel-control.prev').addEventListener('click', () => {
+            let prevSlide = currentSlide - 1;
+            if (prevSlide < 0) prevSlide = totalSlides - 1;
+            showSlide(prevSlide);
+        });
+        
+        // Indicator click events
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            let nextSlide = currentSlide + 1;
+            if (nextSlide >= totalSlides) nextSlide = 0;
+            showSlide(nextSlide);
+        }, 5000);
+    </script>
+</body>
+</html>
